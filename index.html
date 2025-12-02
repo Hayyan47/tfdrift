@@ -1,0 +1,168 @@
+
+	<html>
+	<head>
+	  <title>Operations Weekly Summary</title>
+	  <script src="https://www.kryogenix.org/code/browser/sorttable/sorttable.js"></script>
+	  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+	  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.1.2/js/bootstrap.min.js"></script>
+	  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.2/css/bootstrap.min.css" />
+  
+	  <style>
+		body {
+		  font-family: sans-serif;
+		  background: linear-gradient(to left bottom, rgb(243, 244, 234) 0%, rgb(223, 220, 220) 100%);
+		  margin: 0;
+		  font-size: 16px;
+		  padding: 16px;
+		  color: rgb(80, 78, 78);
+		}
+  
+		h1 {
+		  margin-top: 0;
+		  margin-bottom: 1.5rem;
+		}
+  
+		h2 {
+		  margin-top: 0;
+		  margin-bottom: 0.875rem;
+		}
+  
+		a {
+		  color: #f1961d;
+		}
+		a:hover {
+		  color: #d9881e;
+		}
+  
+		hr {
+		  margin: 1.5rem 0;
+		}
+  
+		ul {
+		  margin-top: 0;
+		  margin-bottom: 1.5rem;
+		}
+  
+		li {
+		  margin-bottom: 4px;
+		}
+  
+		table {
+		  width: 100%;
+		  display: table;
+		  table-layout: fixed;
+		  border-collapse: collapse;
+		}
+  
+		table,
+		th,
+		td {
+		  border: 1px solid black;
+		}
+  
+		th,
+		td {
+		  padding: 10px;
+		}
+  
+		th {
+		  text-align: center;
+		}
+  
+		td {
+		  text-align: right;
+		}
+		td:first-of-type {
+		  text-align: left;
+		}
+		table {
+		  border-collapse: collapse;
+		  color: #2e2e2e;
+		  border: #a4a4a4;
+		}
+  
+		table tr:hover {
+		  background-color: #f2f2f2;
+		}
+  
+		.details-row {
+		  display: none;
+		}
+		
+		.clickable-row {
+		  cursor: pointer;
+		}
+		
+		.clickable-row:hover {
+		  background-color: #e8f4fd !important;
+		}
+	  </style>
+	</head>
+	<body>
+	  <h1>Terraform Drift Report</h1>
+	<br />
+<button class="btn btn-secondary" onclick="toggleAllRows()">Expand/Collapse All</button>
+<hr />
+<table class="sortable">
+<thead>
+<tr>
+  <th>Project Name</th>
+  <th>Version</th>
+  <th>Add</th>
+  <th>Change</th>
+  <th>Delete</th>
+  <th>Information</th>
+</tr>
+</thead>
+<tbody>
+</tbody></table>
+<script type="text/javascript">
+function toggleRow(id) {
+  console.log('toggleRow called with id:', id);
+  if (!id || id === '') {
+    console.error('Invalid id provided to toggleRow:', id);
+    return;
+  }
+  const detailsRow = document.querySelector('#' + id + '-details');
+  console.log('detailsRow found:', detailsRow);
+  if (detailsRow) {
+    const currentDisplay = detailsRow.style.display;
+    console.log('current display:', currentDisplay);
+    if (currentDisplay === 'none' || currentDisplay === '') {
+      detailsRow.style.display = 'table-row';
+      console.log('showing row');
+    } else {
+      detailsRow.style.display = 'none';
+      console.log('hiding row');
+    }
+  } else {
+    console.error('Details row not found for id:', id);
+  }
+}
+
+function toggleAllRows() {
+  const detailsRows = document.querySelectorAll('.details-row');
+  const anyVisible = Array.from(detailsRows).some(row => row.style.display === 'table-row');
+  detailsRows.forEach(row => {
+    row.style.display = anyVisible ? 'none' : 'table-row';
+  });
+}
+
+// Add event listeners after DOM is loaded
+document.addEventListener('DOMContentLoaded', function() {
+  console.log('DOM loaded, setting up click handlers');
+  const clickableRows = document.querySelectorAll('.clickable-row');
+  console.log('Found clickable rows:', clickableRows.length);
+  
+  clickableRows.forEach(function(row) {
+    const projectId = row.getAttribute('data-project') || row.id;
+    console.log('Setting up click handler for:', projectId);
+    row.addEventListener('click', function(e) {
+      console.log('Row clicked:', projectId);
+      toggleRow(projectId);
+    });
+  });
+});
+</script>
+</body>
+</html>
